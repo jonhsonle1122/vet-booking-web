@@ -1,0 +1,29 @@
+export type Species = "cho" | "meo" | "khac";
+export type ApptStatus = "cho_duyet" | "da_duyet" | "hoan_thanh" | "da_huy";
+
+export interface Service { id: string; name: string; price: number; durationMin: number; description: string; icon: string; active: boolean; }
+export interface Doctor { id: string; name: string; specialty: string; experienceYears: number; bio: string; color: string; active: boolean; }
+export interface Customer { id: string; name: string; phone: string; email?: string; address?: string; createdAt: string; }
+export interface Pet { id: string; customerId: string; name: string; species: Species; breed: string; ageYears: number; weightKg: number; note?: string; }
+export interface Appointment {
+  id: string; code: string; customerId: string; petId: string; serviceId: string; doctorId: string;
+  date: string; time: string; status: ApptStatus; symptoms: string; createdAt: string;
+}
+export interface MedicalRecord {
+  id: string; appointmentId?: string; petId: string; doctorId?: string; date: string;
+  diagnosis: string; prescription: string; careGuide: string; summary?: string;
+}
+export interface Vaccination { id: string; petId: string; vaccine: string; date: string; nextDate: string; done: boolean; }
+export interface ClinicSettings {
+  openTime: string; closeTime: string; lunchStart: string; lunchEnd: string; slotMinutes: number;
+  geminiKey?: string; openrouterKey?: string; openrouterModel?: string;
+}
+export interface Db {
+  services: Service[]; doctors: Doctor[]; customers: Customer[]; pets: Pet[];
+  appointments: Appointment[]; medicalRecords: MedicalRecord[]; vaccinations: Vaccination[];
+  settings: ClinicSettings;
+}
+export const STATUS_LABEL: Record<ApptStatus, string> = {
+  cho_duyet: "Chờ duyệt", da_duyet: "Đã duyệt", hoan_thanh: "Hoàn thành", da_huy: "Đã hủy",
+};
+export const SPECIES_LABEL: Record<Species, string> = { cho: "Chó", meo: "Mèo", khac: "Khác" };
