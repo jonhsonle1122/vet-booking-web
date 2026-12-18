@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getDb } from "@/lib/data";
 import { fmtVnd } from "@/lib/utils";
 import QuickBook from "@/components/QuickBook";
+import DoctorAvatar from "@/components/DoctorAvatar";
 
 export const dynamic = "force-dynamic";
 
@@ -89,10 +90,7 @@ export default async function HomePage() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-8">
           {doctors.map((d) => (
             <div key={d.id} className="card p-6 text-center hover:-translate-y-1 transition">
-              <div className="w-20 h-20 mx-auto rounded-full flex items-center justify-center text-white text-3xl font-extrabold shadow-md"
-                style={{ background: `linear-gradient(135deg, ${d.color}, ${d.color}bb)` }}>
-                {d.name.replace("BS. ", "").split(" ").slice(-1)[0][0]}
-              </div>
+              <DoctorAvatar doctor={d} size={80} className="mx-auto" />
               <h3 className="font-bold text-slate-800 mt-4">{d.name}</h3>
               <div className="chip bg-teal-50 text-teal-700 mt-2">{d.specialty}</div>
               <p className="text-sm text-slate-500 mt-3 leading-relaxed">{d.bio}</p>

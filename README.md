@@ -36,12 +36,13 @@ Hướng dẫn cài đặt, biến môi trường, Supabase và deploy Vercel: x
 - Đăng nhập bằng `ADMIN_PASSWORD`; `ADMIN_DEMO_PASSWORD` = demo chỉ xem (banner vàng, server chặn
   mọi ghi bằng 403, SĐT khách che một phần). Cookie token băm SHA-256 kèm vai trò.
 - Dashboard: lịch hôm nay/tuần, doanh thu ước tính, thú cưng/khách, biểu đồ 7 ngày.
+- Bác sĩ: thêm/sửa/xóa, ảnh đại diện tải lên (Supabase Storage bucket `doctor-avatars`, tối đa 2MB; seed mode data URL tối đa 512KB) hoặc dán URL; chưa có ảnh thì hiện avatar minh họa SVG theo giới tính.
 - Lịch hẹn: lọc ngày/bác sĩ/trạng thái, duyệt/hủy/hoàn thành.
 - Dịch vụ, Bác sĩ, Khách & thú cưng: CRUD cơ bản.
 - Bệnh án: chọn lịch hẹn/thú cưng, ghi chẩn đoán + đơn + hướng dẫn; nút AI tóm tắt + viết hướng dẫn
   sau khám (nháp sửa được, không tự lưu; không khóa AI thì mẫu rule-based có ghi rõ).
 - Cài đặt: giờ làm việc/nghỉ trưa/slot; dán khóa Gemini/OpenRouter (test thật trước khi lưu,
-  chỉ hiện ••••4 ký tự cuối), chọn model OpenRouter.
+  chỉ hiện ••••4 ký tự cuối), chọn model OpenRouter từ danh sách thật tải từ openrouter.ai (gắn nhãn Miễn phí/Trả phí; để "Tự động" thì dùng model :free đang sống — tài khoản chưa nạp tín dụng chỉ gọi được model miễn phí).
 
 ## Dữ liệu
 - `supabase/schema.sql`: bảng services, doctors, customers, pets, appointments, medical_records,

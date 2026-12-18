@@ -9,11 +9,11 @@ insert into services (id,name,price,duration_min,description,icon,active) values
 ('sv-cap-cuu','Cấp cứu 24/7',500000,30,'Tiếp nhận cấp cứu ngoài giờ: khó thở, co giật, ngộ độc, tai nạn. Gọi hotline ngay.','🚑',true)
 on conflict (id) do nothing;
 
-insert into doctors (id,name,specialty,experience_years,bio,color,active) values
-('bs-linh','BS. Nguyễn Thảo Linh','Nội khoa & chẩn đoán hình ảnh',8,'Tận tâm với các ca nội khoa khó, siêu âm và xét nghiệm máu.','#0d9488',true),
-('bs-tuan','BS. Trần Minh Tuấn','Phẫu thuật & gây mê',11,'Hơn 2.000 ca phẫu thuật, chuyên triệt sản và mổ cấp cứu.','#ea7c4f',true),
-('bs-mai','BS. Phạm Ngọc Mai','Da liễu & dinh dưỡng',6,'Điều trị viêm da, nấm, dị ứng và xây khẩu phần cho bé thừa cân.','#059669',true),
-('bs-khoa','BS. Lê Đăng Khoa','Cấp cứu & hồi sức',9,'Trực cấp cứu 24/7, xử lý ngộ độc, sốc và chấn thương.','#0891b2',true)
+insert into doctors (id,name,specialty,experience_years,bio,color,active,gender) values
+('bs-linh','BS. Nguyễn Thảo Linh','Nội khoa & chẩn đoán hình ảnh',8,'Tận tâm với các ca nội khoa khó, siêu âm và xét nghiệm máu.','#0d9488',true,'nu'),
+('bs-tuan','BS. Trần Minh Tuấn','Phẫu thuật & gây mê',11,'Hơn 2.000 ca phẫu thuật, chuyên triệt sản và mổ cấp cứu.','#ea7c4f',true,'nam'),
+('bs-mai','BS. Phạm Ngọc Mai','Da liễu & dinh dưỡng',6,'Điều trị viêm da, nấm, dị ứng và xây khẩu phần cho bé thừa cân.','#059669',true,'nu'),
+('bs-khoa','BS. Lê Đăng Khoa','Cấp cứu & hồi sức',9,'Trực cấp cứu 24/7, xử lý ngộ độc, sốc và chấn thương.','#0891b2',true,'nam')
 on conflict (id) do nothing;
 
 insert into customers (id,name,phone,created_at) values

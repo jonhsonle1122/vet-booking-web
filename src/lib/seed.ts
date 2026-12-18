@@ -5,7 +5,7 @@ import { todayStr } from "./utils";
 export function seedDb(): Db {
   const t = (o: number) => todayStr(o);
   return {
-    settings: { openTime: "08:00", closeTime: "17:30", lunchStart: "11:30", lunchEnd: "13:30", slotMinutes: 30, openrouterModel: "openai/gpt-4o-mini" },
+    settings: { openTime: "08:00", closeTime: "17:30", lunchStart: "11:30", lunchEnd: "13:30", slotMinutes: 30, openrouterModel: "" },
     services: [
       { id: "sv-kham", name: "Khám tổng quát", price: 200000, durationMin: 30, icon: "🩺", active: true, description: "Kiểm tra toàn diện: tim phổi, da lông, răng miệng, cân nặng và tư vấn dinh dưỡng." },
       { id: "sv-tiem", name: "Tiêm phòng", price: 150000, durationMin: 30, icon: "💉", active: true, description: "Vaccine 5 bệnh / 7 bệnh cho chó, 4 bệnh cho mèo, dại — kèm sổ tiêm và nhắc lịch." },
@@ -15,10 +15,10 @@ export function seedDb(): Db {
       { id: "sv-cap-cuu", name: "Cấp cứu 24/7", price: 500000, durationMin: 30, icon: "🚑", active: true, description: "Tiếp nhận cấp cứu ngoài giờ: khó thở, co giật, ngộ độc, tai nạn. Gọi hotline ngay." },
     ],
     doctors: [
-      { id: "bs-linh", name: "BS. Nguyễn Thảo Linh", specialty: "Nội khoa & chẩn đoán hình ảnh", experienceYears: 8, color: "#0d9488", active: true, bio: "Tận tâm với các ca nội khoa khó, siêu âm và xét nghiệm máu." },
-      { id: "bs-tuan", name: "BS. Trần Minh Tuấn", specialty: "Phẫu thuật & gây mê", experienceYears: 11, color: "#ea7c4f", active: true, bio: "Hơn 2.000 ca phẫu thuật, chuyên triệt sản và mổ cấp cứu." },
-      { id: "bs-mai", name: "BS. Phạm Ngọc Mai", specialty: "Da liễu & dinh dưỡng", experienceYears: 6, color: "#059669", active: true, bio: "Điều trị viêm da, nấm, dị ứng và xây khẩu phần cho bé thừa cân." },
-      { id: "bs-khoa", name: "BS. Lê Đăng Khoa", specialty: "Cấp cứu & hồi sức", experienceYears: 9, color: "#0891b2", active: true, bio: "Trực cấp cứu 24/7, xử lý ngộ độc, sốc và chấn thương." },
+      { id: "bs-linh", name: "BS. Nguyễn Thảo Linh", specialty: "Nội khoa & chẩn đoán hình ảnh", experienceYears: 8, color: "#0d9488", active: true, gender: "nu", bio: "Tận tâm với các ca nội khoa khó, siêu âm và xét nghiệm máu." },
+      { id: "bs-tuan", name: "BS. Trần Minh Tuấn", specialty: "Phẫu thuật & gây mê", experienceYears: 11, color: "#ea7c4f", active: true, gender: "nam", bio: "Hơn 2.000 ca phẫu thuật, chuyên triệt sản và mổ cấp cứu." },
+      { id: "bs-mai", name: "BS. Phạm Ngọc Mai", specialty: "Da liễu & dinh dưỡng", experienceYears: 6, color: "#059669", active: true, gender: "nu", bio: "Điều trị viêm da, nấm, dị ứng và xây khẩu phần cho bé thừa cân." },
+      { id: "bs-khoa", name: "BS. Lê Đăng Khoa", specialty: "Cấp cứu & hồi sức", experienceYears: 9, color: "#0891b2", active: true, gender: "nam", bio: "Trực cấp cứu 24/7, xử lý ngộ độc, sốc và chấn thương." },
     ],
     customers: [
       { id: "kh-1", name: "Chị Hương Giang", phone: "0901234567", createdAt: t(-40) },

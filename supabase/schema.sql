@@ -17,8 +17,12 @@ create table if not exists services (
 create table if not exists doctors (
   id text primary key, name text not null, specialty text default '',
   experience_years int not null default 0, bio text default '',
-  color text default '#0d9488', active boolean not null default true
+  color text default '#0d9488', active boolean not null default true,
+  avatar text default '', gender text default 'nu' check (gender in ('nu','nam'))
 );
+-- Nâng cấp database cũ đã chạy schema trước đó:
+alter table doctors add column if not exists avatar text default '';
+alter table doctors add column if not exists gender text default 'nu';
 create table if not exists customers (
   id text primary key, name text not null, phone text not null unique,
   email text, address text, created_at date not null default current_date

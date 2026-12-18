@@ -21,6 +21,8 @@ function seedStore(): Db {
 }
 
 let sb: SupabaseClient | null = null;
+/** Client service role phía server (chỉ gọi khi isSupabase()). */
+export function supabaseAdmin(): SupabaseClient { return supabase(); }
 function supabase(): SupabaseClient {
   if (!sb) sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } });
   return sb;
@@ -50,7 +52,7 @@ function fromRow(row: Record<string, unknown>): Record<string, unknown> {
   return out;
 }
 
-const DEFAULT_SETTINGS: ClinicSettings = { openTime: "08:00", closeTime: "17:30", lunchStart: "11:30", lunchEnd: "13:30", slotMinutes: 30, openrouterModel: "openai/gpt-4o-mini" };
+const DEFAULT_SETTINGS: ClinicSettings = { openTime: "08:00", closeTime: "17:30", lunchStart: "11:30", lunchEnd: "13:30", slotMinutes: 30, openrouterModel: "" };
 
 export async function getDb(): Promise<Db> {
   if (!isSupabase()) return seedStore();
@@ -112,7 +114,7 @@ export function aiKeys(settings: ClinicSettings): { gemini?: string; openrouter?
   return {
     gemini: settings.geminiKey || process.env.GEMINI_API_KEY || undefined,
     openrouter: settings.openrouterKey || process.env.OPENROUTER_API_KEY || undefined,
-    model: settings.openrouterModel || "openai/gpt-4o-mini",
+    model: settings.openrouterModel?.trim() || "", // rỗng = tự động chọn model :free (resolveOpenRouterModel)
   };
 }
 export function maskKey(k?: string): string | null {

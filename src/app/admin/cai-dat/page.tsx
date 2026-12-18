@@ -3,13 +3,33 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { useAdmin } from "@/components/admin-data";
 
+interface OrModel { id: string; name: string; free: boolean; promptPricePer1M: number | null; completionPricePer1M: number | null; }
+
 export default function AdminSettingsPage() {
   const { data, mutate } = useAdmin();
   const [hours, setHours] = useState({ openTime: "08:00", closeTime: "17:30", lunchStart: "11:30", lunchEnd: "13:30", slotMinutes: 30 });
   const [geminiKey, setGeminiKey] = useState("");
   const [openrouterKey, setOpenrouterKey] = useState("");
-  const [model, setModel] = useState("openai/gpt-4o-mini");
+  const [model, setModel] = useState(""); // rỗng = tự động model miễn phí
   const [testing, setTesting] = useState("");
+  const [models, setModels] = useState<OrModel[] | null>(null);
+  const [defaultFree, setDefaultFree] = useState<string | null>(null);
+  const [modelsError, setModelsError] = useState("");
+  const [modelSearch, setModelSearch] = useState("");
+
+  async function loadModels() {
+    setModelsError("");
+    try {
+      const res = await fetch("/api/admin/openrouter-models");
+      const j = await res.json().catch(() => ({}));
+      if (!res.ok) { setModelsError(j.error ?? "Không tải được danh sách model."); return; }
+      setModels(j.models ?? []);
+      setDefaultFree(j.defaultFree ?? null);
+    } catch {
+      setModelsError("Không gọi được server để tải danh sách model.");
+    }
+  }
+  useEffect(() => { loadModels(); }, []);
 
   useEffect(() => {
     if (data) {
@@ -26,7 +46,9 @@ export default function AdminSettingsPage() {
 
   async function testKey(provider: "gemini" | "openrouter") {
     const key = provider === "gemini" ? geminiKey : openrouterKey;
-    if (!key.trim()) { toast.error("Dán khóa vào trước khi test."); return; }
+    // Để trống khóa = test bằng khóa đã lưu/env với model đang chọn.
+    const saved = provider === "gemini" ? data?.ai.gemini : data?.ai.openrouter;
+    if (!key.trim() && !saved) { toast.error("Dán khóa vào trước khi test."); return; }
     setTesting(provider);
     const res = await fetch("/api/admin/ai-test", {
       method: "POST", headers: { "Content-Type": "application/json" },
@@ -98,13 +120,44 @@ export default function AdminSettingsPage() {
           </div>
         </div>
         <div>
-          <label className="label">Model OpenRouter</label>
-          <select className="input" value={model} onChange={(e) => setModel(e.target.value)}>
-            <option value="openai/gpt-4o-mini">openai/gpt-4o-mini (rẻ, nhanh)</option>
-            <option value="google/gemini-2.0-flash-001">google/gemini-2.0-flash-001</option>
-            <option value="anthropic/claude-3.5-haiku">anthropic/claude-3.5-haiku</option>
-            <option value="meta-llama/llama-3.3-70b-instruct">meta-llama/llama-3.3-70b-instruct</option>
-          </select>
+          <label className="label">Model OpenRouter {models && <span className="chip bg-teal-50 text-teal-700 ml-1">{models.filter((m) => m.free).length} miễn phí / {models.length} model thật</span>}</label>
+          {modelsError ? (
+            <div className="flex items-center gap-2">
+              <p className="text-sm text-red-500 flex-1">{modelsError}</p>
+              <button type="button" className="btn-ghost whitespace-nowrap" onClick={loadModels}>Tải lại</button>
+            </div>
+          ) : !models ? (
+            <p className="text-sm text-slate-400">Đang tải danh sách model thật từ OpenRouter…</p>
+          ) : (
+            <>
+              <input className="input mb-2" placeholder="Tìm model (vd: gemma, glm, gpt…)" value={modelSearch} onChange={(e) => setModelSearch(e.target.value)} />
+              <select className="input" value={model} onChange={(e) => setModel(e.target.value)}>
+                <option value="">✨ Tự động: model miễn phí đang sống{defaultFree ? ` (hiện là ${defaultFree})` : ""} — khuyên dùng khi chưa nạp tín dụng</option>
+                {model && !models.some((m) => m.id === model) && (
+                  <option value={model}>{model} (đang lưu — không còn trong danh sách OpenRouter)</option>
+                )}
+                {(["free", "paid"] as const).map((kind) => {
+                  const list = models.filter((m) => (kind === "free") === m.free &&
+                    (!modelSearch.trim() || (m.id + " " + m.name).toLowerCase().includes(modelSearch.trim().toLowerCase())));
+                  if (!list.length) return null;
+                  return (
+                    <optgroup key={kind} label={kind === "free" ? "🆓 Miễn phí" : "💳 Trả phí (cần nạp tín dụng OpenRouter)"}>
+                      {list.map((m) => (
+                        <option key={m.id} value={m.id}>
+                          {m.free ? "Miễn phí" : "Trả phí"} · {m.name} ({m.id})
+                          {!m.free && m.promptPricePer1M != null ? ` · $${m.promptPricePer1M.toFixed(2)}/1M token vào` : ""}
+                        </option>
+                      ))}
+                    </optgroup>
+                  );
+                })}
+              </select>
+              <p className="text-xs text-slate-400 mt-1">
+                Danh sách lấy thật từ openrouter.ai. Tài khoản chưa nạp tín dụng chỉ gọi được model Miễn phí
+                (giới hạn 50 lượt/ngày); chọn model Trả phí sẽ lỗi 402 — bấm Test khóa để kiểm tra trước khi lưu.
+              </p>
+            </>
+          )}
         </div>
         <button className="btn-peach">Lưu cài đặt AI</button>
       </form>

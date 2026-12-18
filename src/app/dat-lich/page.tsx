@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import type { Doctor, Service, Species } from "@/lib/types";
 import { fmtDate, fmtVnd, todayStr, weekdayLabel } from "@/lib/utils";
+import DoctorAvatar from "@/components/DoctorAvatar";
 
 interface Slot { time: string; available: boolean; }
 interface Done { code: string; date: string; time: string; serviceName: string; price: number; doctorName: string; petName: string; }
@@ -144,9 +145,7 @@ function Wizard() {
             <button key={d.id} onClick={() => setDoctorId(d.id)}
               className={`card p-5 text-left transition ${doctorId === d.id ? "!border-teal-400 ring-4 ring-teal-100" : "hover:border-teal-200"}`}>
               <div className="flex items-center gap-3">
-                <span className="w-12 h-12 rounded-full flex items-center justify-center text-white font-extrabold text-lg" style={{ background: d.color }}>
-                  {d.name.replace("BS. ", "").split(" ").slice(-1)[0][0]}
-                </span>
+                <DoctorAvatar doctor={d} size={48} />
                 <span>
                   <span className="block font-bold text-slate-800">{d.name}</span>
                   <span className="block text-xs text-teal-700 font-semibold">{d.specialty} · {d.experienceYears} năm</span>

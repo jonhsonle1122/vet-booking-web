@@ -2,7 +2,13 @@ export type Species = "cho" | "meo" | "khac";
 export type ApptStatus = "cho_duyet" | "da_duyet" | "hoan_thanh" | "da_huy";
 
 export interface Service { id: string; name: string; price: number; durationMin: number; description: string; icon: string; active: boolean; }
-export interface Doctor { id: string; name: string; specialty: string; experienceYears: number; bio: string; color: string; active: boolean; }
+export interface Doctor {
+  id: string; name: string; specialty: string; experienceYears: number; bio: string;
+  color: string; active: boolean;
+  /** Ảnh đại diện: URL http(s) hoặc data URL (seed mode). Rỗng = avatar minh họa theo giới tính. */
+  avatar?: string;
+  gender?: "nu" | "nam";
+}
 export interface Customer { id: string; name: string; phone: string; email?: string; address?: string; createdAt: string; }
 export interface Pet { id: string; customerId: string; name: string; species: Species; breed: string; ageYears: number; weightKg: number; note?: string; }
 export interface Appointment {

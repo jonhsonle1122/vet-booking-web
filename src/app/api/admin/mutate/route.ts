@@ -33,6 +33,14 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true });
     }
     if (action === "upsert") {
+      if (entity === "doctors" && payload?.avatar) {
+        const avatar = String(payload.avatar);
+        const okUrl = /^https?:\/\//.test(avatar);
+        const okData = /^data:image\/(jpeg|png|webp|gif);base64,/.test(avatar) && avatar.length <= 720_000;
+        if (!okUrl && !okData) {
+          return NextResponse.json({ error: "Avatar bác sĩ phải là URL http(s) hoặc ảnh tải lên (data URL tối đa ~512KB ở chế độ seed)." }, { status: 400 });
+        }
+      }
       const row = { ...payload, id: payload?.id || uid(PREFIX[entity] ?? "id") };
       await upsert(entity, row);
       return NextResponse.json({ ok: true, id: row.id });
