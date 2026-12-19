@@ -9,7 +9,6 @@ const NAV = [
   { href: "/dat-lich", label: "Đặt lịch" },
   { href: "/tra-cuu", label: "Tra cứu" },
   { href: "/thu-cung", label: "Hồ sơ thú cưng" },
-  { href: "/admin", label: "Admin" },
 ];
 
 export default function Header() {
