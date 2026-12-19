@@ -1,12 +1,12 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { toast } from "sonner";
-import type { Appointment, ClinicSettings, Customer, Doctor, MedicalRecord, Pet, Service, Vaccination } from "@/lib/types";
+import type { Appointment, ClinicSettings, Customer, Doctor, MedicalRecord, Payment, Pet, Service, Vaccination } from "@/lib/types";
 
 export interface AdminData {
   role: "admin" | "demo"; supabase: boolean;
   services: Service[]; doctors: Doctor[]; customers: Customer[]; pets: Pet[];
-  appointments: Appointment[]; medicalRecords: MedicalRecord[]; vaccinations: Vaccination[];
+  appointments: Appointment[]; medicalRecords: MedicalRecord[]; vaccinations: Vaccination[]; payments: Payment[];
   settings: Omit<ClinicSettings, "geminiKey" | "openrouterKey">;
   ai: { gemini: string | null; openrouter: string | null; model: string; fromEnv: { gemini: boolean; openrouter: boolean } };
 }

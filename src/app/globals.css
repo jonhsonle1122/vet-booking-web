@@ -47,3 +47,13 @@ body {
 .input:focus { border-color: #14b8a6; box-shadow: 0 0 0 3px rgba(20,184,166,.15); }
 .label { display: block; font-size: .85rem; font-weight: 600; color: #475569; margin-bottom: .3rem; }
 .chip { display: inline-flex; align-items: center; gap: .3rem; border-radius: 9999px; padding: .15rem .65rem; font-size: .78rem; font-weight: 600; }
+
+/* In hóa đơn: chỉ in khối #pawcare-invoice */
+@media print {
+  body * { visibility: hidden; }
+  #pawcare-invoice, #pawcare-invoice * { visibility: visible; }
+  #pawcare-invoice {
+    position: absolute; left: 0; top: 0; width: 100%;
+    box-shadow: none; border: none;
+  }
+}

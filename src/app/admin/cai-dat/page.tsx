@@ -16,6 +16,7 @@ export default function AdminSettingsPage() {
   const [defaultFree, setDefaultFree] = useState<string | null>(null);
   const [modelsError, setModelsError] = useState("");
   const [modelSearch, setModelSearch] = useState("");
+  const [bank, setBank] = useState({ bankBin: "", bankAccount: "", bankAccountName: "" });
 
   async function loadModels() {
     setModelsError("");
@@ -39,6 +40,11 @@ export default function AdminSettingsPage() {
         slotMinutes: data.settings.slotMinutes,
       });
       setModel(data.ai.model);
+      setBank({
+        bankBin: data.settings.bankBin ?? "",
+        bankAccount: data.settings.bankAccount ?? "",
+        bankAccountName: data.settings.bankAccountName ?? "",
+      });
     }
   }, [data]);
 
@@ -160,6 +166,42 @@ export default function AdminSettingsPage() {
           )}
         </div>
         <button className="btn-peach">Lưu cài đặt AI</button>
+      </form>
+
+      <form className="card p-6 mt-5 space-y-4" onSubmit={async (e) => {
+        e.preventDefault();
+        await mutate("settings", "settings", { ...bank });
+      }}>
+        <h2 className="font-extrabold text-teal-900">🏦 Tài khoản VietQR nhận thanh toán</h2>
+        <p className="text-sm text-slate-500 leading-relaxed">
+          Điền tài khoản ngân hàng của phòng khám — trang Thanh toán sẽ hiện mã VietQR đúng số tiền
+          + nội dung mã lịch cho khách quét chuyển khoản. Để trống là tắt VietQR.
+        </p>
+        <div className="grid sm:grid-cols-3 gap-3">
+          <div><label className="label">Ngân hàng</label>
+            <select className="input" value={bank.bankBin} onChange={(e) => setBank({ ...bank, bankBin: e.target.value })}>
+              <option value="">— Chưa cấu hình —</option>
+              <option value="970436">Vietcombank</option>
+              <option value="970415">VietinBank</option>
+              <option value="970418">BIDV</option>
+              <option value="970405">Agribank</option>
+              <option value="970407">Techcombank</option>
+              <option value="970416">ACB</option>
+              <option value="970422">MB Bank</option>
+              <option value="970423">TPBank</option>
+              <option value="970432">VPBank</option>
+              <option value="970403">Sacombank</option>
+              <option value="970437">HDBank</option>
+              <option value="970441">VIB</option>
+            </select></div>
+          <div><label className="label">Số tài khoản</label>
+            <input className="input" placeholder="VD: 0123456789" inputMode="numeric" value={bank.bankAccount}
+              onChange={(e) => setBank({ ...bank, bankAccount: e.target.value.replace(/\s/g, "") })} /></div>
+          <div><label className="label">Tên chủ tài khoản</label>
+            <input className="input" placeholder="VD: PHONG KHAM THU Y PAWCARE" value={bank.bankAccountName}
+              onChange={(e) => setBank({ ...bank, bankAccountName: e.target.value.toUpperCase() })} /></div>
+        </div>
+        <button className="btn-primary">Lưu tài khoản VietQR</button>
       </form>
 
       <div className="card p-6 mt-5">

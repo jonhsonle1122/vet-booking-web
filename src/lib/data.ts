@@ -28,17 +28,17 @@ function supabase(): SupabaseClient {
   return sb;
 }
 
-export type Entity = "services" | "doctors" | "customers" | "pets" | "appointments" | "medicalRecords" | "vaccinations";
+export type Entity = "services" | "doctors" | "customers" | "pets" | "appointments" | "medicalRecords" | "vaccinations" | "payments";
 const TABLE: Record<Entity, string> = {
   services: "services", doctors: "doctors", customers: "customers", pets: "pets",
-  appointments: "appointments", medicalRecords: "medical_records", vaccinations: "vaccinations",
+  appointments: "appointments", medicalRecords: "medical_records", vaccinations: "vaccinations", payments: "payments",
 };
 // camelCase (code) -> snake_case (Supabase)
 const FIELDS: Record<string, string> = {
   durationMin: "duration_min", experienceYears: "experience_years", customerId: "customer_id",
   petId: "pet_id", serviceId: "service_id", doctorId: "doctor_id", appointmentId: "appointment_id",
   ageYears: "age_years", weightKg: "weight_kg", careGuide: "care_guide", nextDate: "next_date",
-  createdAt: "created_at",
+  createdAt: "created_at", invoiceCode: "invoice_code", paidAt: "paid_at",
 };
 const REV: Record<string, string> = Object.fromEntries(Object.entries(FIELDS).map(([k, v]) => [v, k]));
 function toRow(obj: Record<string, unknown>): Record<string, unknown> {
@@ -62,13 +62,13 @@ export async function getDb(): Promise<Db> {
     if (error) throw new Error(`Supabase ${TABLE[e]}: ${error.message}`);
     return (data ?? []).map((r) => fromRow(r as Record<string, unknown>));
   };
-  const [services, doctors, customers, pets, appointments, medicalRecords, vaccinations, settingsRes] = await Promise.all([
+  const [services, doctors, customers, pets, appointments, medicalRecords, vaccinations, payments, settingsRes] = await Promise.all([
     load("services"), load("doctors"), load("customers"), load("pets"),
-    load("appointments"), load("medicalRecords"), load("vaccinations"),
+    load("appointments"), load("medicalRecords"), load("vaccinations"), load("payments"),
     client.from("settings").select("*").eq("key", "clinic").maybeSingle(),
   ]);
   const settings = { ...DEFAULT_SETTINGS, ...((settingsRes.data?.value as object) ?? {}) } as ClinicSettings;
-  return { services, doctors, customers, pets, appointments, medicalRecords, vaccinations, settings } as unknown as Db;
+  return { services, doctors, customers, pets, appointments, medicalRecords, vaccinations, payments, settings } as unknown as Db;
 }
 
 /** Thêm mới hoặc cập nhật một bản ghi (theo id). */

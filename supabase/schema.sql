@@ -82,3 +82,17 @@ create policy "public read doctors" on doctors for select using (true);
 drop policy if exists "public insert appointments" on appointments;
 create policy "public insert appointments" on appointments for insert with check (true);
 -- Các bảng còn lại: không tạo policy cho anon/authenticated => chỉ service role truy cập.
+
+-- Nâng cấp: lịch sử đổi lịch + thanh toán/hóa đơn
+alter table appointments add column if not exists history jsonb not null default '[]'::jsonb;
+create table if not exists payments (
+  id text primary key,
+  appointment_id text not null references appointments(id) on delete cascade,
+  invoice_code text not null unique,
+  amount int not null check (amount > 0),
+  method text not null check (method in ('tien_mat','chuyen_khoan','vietqr')),
+  note text,
+  paid_at date not null default current_date
+);
+alter table payments enable row level security;
+-- payments: không policy cho anon => chỉ service role (admin API) truy cập.

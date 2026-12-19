@@ -13,7 +13,9 @@ export default function AdminDashboard() {
   const active = data.appointments.filter((a) => a.status !== "da_huy");
   const todayAppts = active.filter((a) => a.date === today);
   const weekAppts = active.filter((a) => a.date >= weekStart && a.date <= todayStr(6));
-  const revenue = active.filter((a) => a.status === "hoan_thanh").reduce((sum, a) => sum + priceOf(a.serviceId), 0);
+  const estimated = active.filter((a) => a.status === "hoan_thanh").reduce((sum, a) => sum + priceOf(a.serviceId), 0);
+  const collected = (data.payments ?? []).reduce((sum, p) => sum + p.amount, 0);
+  const unpaidCount = active.filter((a) => a.status === "hoan_thanh" && !(data.payments ?? []).some((p) => p.appointmentId === a.id)).length;
   const pending = data.appointments.filter((a) => a.status === "cho_duyet").length;
   const days = Array.from({ length: 7 }, (_, i) => todayStr(i - 6));
   const counts = days.map((d) => active.filter((a) => a.date === d).length);
@@ -22,7 +24,7 @@ export default function AdminDashboard() {
   const stats = [
     { icon: "📅", label: "Lịch hôm nay", value: String(todayAppts.length), sub: `${pending} lịch chờ duyệt` },
     { icon: "🗓️", label: "Lịch 7 ngày qua + tới", value: String(weekAppts.length), sub: "không tính lịch đã hủy" },
-    { icon: "💰", label: "Doanh thu ước tính", value: fmtVnd(revenue), sub: "từ lịch đã hoàn thành" },
+    { icon: "💰", label: "Doanh thu đã thu thật", value: fmtVnd(collected), sub: `ước tính ${fmtVnd(estimated)} · ${unpaidCount} lịch chưa thu` },
     { icon: "🐾", label: "Thú cưng / khách", value: `${data.pets.length} / ${data.customers.length}`, sub: data.supabase ? "dữ liệu Supabase" : "chế độ seed demo" },
   ];
 

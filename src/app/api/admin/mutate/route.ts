@@ -5,8 +5,8 @@ import { uid } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
-const ENTITIES: Entity[] = ["services", "doctors", "customers", "pets", "appointments", "medicalRecords", "vaccinations"];
-const PREFIX: Record<string, string> = { services: "sv", doctors: "bs", customers: "kh", pets: "pet", appointments: "ap", medicalRecords: "mr", vaccinations: "vc" };
+const ENTITIES: Entity[] = ["services", "doctors", "customers", "pets", "appointments", "medicalRecords", "vaccinations", "payments"];
+const PREFIX: Record<string, string> = { services: "sv", doctors: "bs", customers: "kh", pets: "pet", appointments: "ap", medicalRecords: "mr", vaccinations: "vc", payments: "pay" };
 
 /**
  * Mọi thao tác ghi của admin đi qua đây và bị guard phía server:
@@ -40,6 +40,21 @@ export async function POST(req: NextRequest) {
         if (!okUrl && !okData) {
           return NextResponse.json({ error: "Avatar bác sĩ phải là URL http(s) hoặc ảnh tải lên (data URL tối đa ~512KB ở chế độ seed)." }, { status: 400 });
         }
+      }
+      if (entity === "payments") {
+        const amount = Number(payload?.amount);
+        if (!payload?.appointmentId || !Number.isFinite(amount) || amount <= 0) {
+          return NextResponse.json({ error: "Thanh toán cần lịch hẹn và số tiền lớn hơn 0." }, { status: 400 });
+        }
+        if (!["tien_mat", "chuyen_khoan", "vietqr"].includes(payload?.method)) {
+          return NextResponse.json({ error: "Phương thức thanh toán không hợp lệ." }, { status: 400 });
+        }
+        payload.amount = Math.round(amount);
+        payload.invoiceCode = payload.invoiceCode || ("HD-" + uid("").slice(1).toUpperCase());
+        payload.paidAt = payload.paidAt || new Date().toISOString().slice(0, 10);
+      }
+      if (entity === "vaccinations" && (!payload?.petId || !payload?.vaccine?.trim() || !payload?.date || !payload?.nextDate)) {
+        return NextResponse.json({ error: "Mũi tiêm cần thú cưng, tên vaccine, ngày tiêm và ngày nhắc lại." }, { status: 400 });
       }
       const row = { ...payload, id: payload?.id || uid(PREFIX[entity] ?? "id") };
       await upsert(entity, row);

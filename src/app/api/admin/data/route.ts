@@ -17,7 +17,7 @@ export async function GET() {
     services: db.services, doctors: db.doctors,
     customers: auth.role === "demo" ? db.customers.map((c) => ({ ...c, phone: maskPhone(c.phone) })) : db.customers,
     pets: db.pets, appointments: db.appointments,
-    medicalRecords: db.medicalRecords, vaccinations: db.vaccinations,
+    medicalRecords: db.medicalRecords, vaccinations: db.vaccinations, payments: db.payments,
     settings: hours,
     ai: {
       gemini: maskKey(keys.gemini), openrouter: maskKey(keys.openrouter),

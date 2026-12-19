@@ -5,7 +5,7 @@ import { todayStr } from "./utils";
 export function seedDb(): Db {
   const t = (o: number) => todayStr(o);
   return {
-    settings: { openTime: "08:00", closeTime: "17:30", lunchStart: "11:30", lunchEnd: "13:30", slotMinutes: 30, openrouterModel: "" },
+    settings: { openTime: "08:00", closeTime: "17:30", lunchStart: "11:30", lunchEnd: "13:30", slotMinutes: 30, openrouterModel: "", bankBin: "970436", bankAccount: "0123456789", bankAccountName: "PHONG KHAM THU Y PAWCARE (DEMO)" },
     services: [
       { id: "sv-kham", name: "Khám tổng quát", price: 200000, durationMin: 30, icon: "🩺", active: true, description: "Kiểm tra toàn diện: tim phổi, da lông, răng miệng, cân nặng và tư vấn dinh dưỡng." },
       { id: "sv-tiem", name: "Tiêm phòng", price: 150000, durationMin: 30, icon: "💉", active: true, description: "Vaccine 5 bệnh / 7 bệnh cho chó, 4 bệnh cho mèo, dại — kèm sổ tiêm và nhắc lịch." },
@@ -21,14 +21,14 @@ export function seedDb(): Db {
       { id: "bs-khoa", name: "BS. Lê Đăng Khoa", specialty: "Cấp cứu & hồi sức", experienceYears: 9, color: "#0891b2", active: true, gender: "nam", bio: "Trực cấp cứu 24/7, xử lý ngộ độc, sốc và chấn thương." },
     ],
     customers: [
-      { id: "kh-1", name: "Chị Hương Giang", phone: "0901234567", createdAt: t(-40) },
-      { id: "kh-2", name: "Anh Quốc Bảo", phone: "0912345678", createdAt: t(-35) },
-      { id: "kh-3", name: "Chị Thanh Trúc", phone: "0933456789", createdAt: t(-30) },
-      { id: "kh-4", name: "Anh Văn Đức", phone: "0974567890", createdAt: t(-25) },
-      { id: "kh-5", name: "Chị Mỹ Duyên", phone: "0985678901", createdAt: t(-20) },
-      { id: "kh-6", name: "Anh Hoàng Nam", phone: "0906789012", createdAt: t(-15) },
-      { id: "kh-7", name: "Chị Phương Anh", phone: "0917890123", createdAt: t(-10) },
-      { id: "kh-8", name: "Anh Tuấn Kiệt", phone: "0938901234", createdAt: t(-5) },
+      { id: "kh-1", name: "Chị Hương Giang", phone: "0901234567", email: "huong.giang@example.com", createdAt: t(-40) },
+      { id: "kh-2", name: "Anh Quốc Bảo", phone: "0912345678", email: "quoc.bao@example.com", createdAt: t(-35) },
+      { id: "kh-3", name: "Chị Thanh Trúc", phone: "0933456789", email: "thanh.truc@example.com", createdAt: t(-30) },
+      { id: "kh-4", name: "Anh Văn Đức", phone: "0974567890", email: "van.duc@example.com", createdAt: t(-25) },
+      { id: "kh-5", name: "Chị Mỹ Duyên", phone: "0985678901", email: "my.duyen@example.com", createdAt: t(-20) },
+      { id: "kh-6", name: "Anh Hoàng Nam", phone: "0906789012", email: "hoang.nam@example.com", createdAt: t(-15) },
+      { id: "kh-7", name: "Chị Phương Anh", phone: "0917890123", email: "phuong.anh@example.com", createdAt: t(-10) },
+      { id: "kh-8", name: "Anh Tuấn Kiệt", phone: "0938901234", email: "tuan.kiet@example.com", createdAt: t(-5) },
     ],
     pets: [
       { id: "pet-1", customerId: "kh-1", name: "Milo", species: "cho", breed: "Poodle", ageYears: 2, weightKg: 4.2 },
@@ -59,11 +59,18 @@ export function seedDb(): Db {
       { id: "mr-2", appointmentId: "ap-2", petId: "pet-2", doctorId: "bs-mai", date: t(-4), diagnosis: "Khỏe mạnh, đủ điều kiện tiêm", prescription: "Vaccine 4 bệnh mèo mũi nhắc", careGuide: "Theo dõi 24h sau tiêm: sốt nhẹ, mệt là bình thường. Nhắc lại sau 12 tháng.", summary: "Bông tiêm nhắc 4 bệnh, sức khỏe tốt." },
       { id: "mr-3", appointmentId: "ap-4", petId: "pet-4", doctorId: "bs-linh", date: t(-1), diagnosis: "Chỉ số thận hơi cao, cần theo dõi", prescription: "Thức ăn hỗ trợ thận; uống đủ nước", careGuide: "Đổi sang hạt renal, xét nghiệm lại sau 1 tháng.", summary: "Mun chỉ số thận hơi cao, đổi thức ăn và tái xét nghiệm sau 1 tháng." },
     ],
+    payments: [
+      { id: "pay-1", appointmentId: "ap-1", invoiceCode: "HD-DEMO01", amount: 200000, method: "tien_mat", paidAt: t(-6) },
+      { id: "pay-2", appointmentId: "ap-2", invoiceCode: "HD-DEMO02", amount: 150000, method: "vietqr", paidAt: t(-4) },
+      { id: "pay-3", appointmentId: "ap-3", invoiceCode: "HD-DEMO03", amount: 250000, method: "chuyen_khoan", paidAt: t(-2) },
+      // ap-4 (xét nghiệm 350.000đ) cố tình chưa thanh toán để demo ghi nhận thu + in hóa đơn.
+    ],
     vaccinations: [
       { id: "vc-1", petId: "pet-1", vaccine: "Dại", date: t(-360), nextDate: t(5), done: false },
       { id: "vc-2", petId: "pet-2", vaccine: "4 bệnh mèo", date: t(-4), nextDate: t(361), done: true },
       { id: "vc-3", petId: "pet-3", vaccine: "7 bệnh chó", date: t(-200), nextDate: t(12), done: false },
       { id: "vc-4", petId: "pet-5", vaccine: "5 bệnh chó mũi 2", date: t(-30), nextDate: t(3), done: false },
+      { id: "vc-6", petId: "pet-4", vaccine: "4 bệnh mèo", date: t(-380), nextDate: t(-15), done: false },
       { id: "vc-5", petId: "pet-7", vaccine: "Dại", date: t(-100), nextDate: t(265), done: true },
     ],
   };

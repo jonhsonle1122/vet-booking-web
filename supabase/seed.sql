@@ -16,15 +16,15 @@ insert into doctors (id,name,specialty,experience_years,bio,color,active,gender)
 ('bs-khoa','BS. Lê Đăng Khoa','Cấp cứu & hồi sức',9,'Trực cấp cứu 24/7, xử lý ngộ độc, sốc và chấn thương.','#0891b2',true,'nam')
 on conflict (id) do nothing;
 
-insert into customers (id,name,phone,created_at) values
-('kh-1','Chị Hương Giang','0901234567',current_date-40),
-('kh-2','Anh Quốc Bảo','0912345678',current_date-35),
-('kh-3','Chị Thanh Trúc','0933456789',current_date-30),
-('kh-4','Anh Văn Đức','0974567890',current_date-25),
-('kh-5','Chị Mỹ Duyên','0985678901',current_date-20),
-('kh-6','Anh Hoàng Nam','0906789012',current_date-15),
-('kh-7','Chị Phương Anh','0917890123',current_date-10),
-('kh-8','Anh Tuấn Kiệt','0938901234',current_date-5)
+insert into customers (id,name,phone,email,created_at) values
+('kh-1','Chị Hương Giang','0901234567','huong.giang@example.com',current_date-40),
+('kh-2','Anh Quốc Bảo','0912345678','quoc.bao@example.com',current_date-35),
+('kh-3','Chị Thanh Trúc','0933456789','thanh.truc@example.com',current_date-30),
+('kh-4','Anh Văn Đức','0974567890','van.duc@example.com',current_date-25),
+('kh-5','Chị Mỹ Duyên','0985678901','my.duyen@example.com',current_date-20),
+('kh-6','Anh Hoàng Nam','0906789012','hoang.nam@example.com',current_date-15),
+('kh-7','Chị Phương Anh','0917890123','phuong.anh@example.com',current_date-10),
+('kh-8','Anh Tuấn Kiệt','0938901234','tuan.kiet@example.com',current_date-5)
 on conflict (id) do nothing;
 
 insert into pets (id,customer_id,name,species,breed,age_years,weight_kg) values
@@ -64,9 +64,16 @@ insert into vaccinations (id,pet_id,vaccine,date,next_date,done) values
 ('vc-2','pet-2','4 bệnh mèo',current_date-4,current_date+361,true),
 ('vc-3','pet-3','7 bệnh chó',current_date-200,current_date+12,false),
 ('vc-4','pet-5','5 bệnh chó mũi 2',current_date-30,current_date+3,false),
-('vc-5','pet-7','Dại',current_date-100,current_date+265,true)
+('vc-5','pet-7','Dại',current_date-100,current_date+265,true),
+('vc-6','pet-4','4 bệnh mèo',current_date-380,current_date-15,false)
 on conflict (id) do nothing;
 
 insert into settings (key,value) values
 ('clinic','{"openTime":"08:00","closeTime":"17:30","lunchStart":"11:30","lunchEnd":"13:30","slotMinutes":30,"openrouterModel":"openai/gpt-4o-mini"}'::jsonb)
 on conflict (key) do nothing;
+
+insert into payments (id,appointment_id,invoice_code,amount,method,paid_at) values
+('pay-1','ap-1','HD-DEMO01',200000,'tien_mat',current_date-6),
+('pay-2','ap-2','HD-DEMO02',150000,'vietqr',current_date-4),
+('pay-3','ap-3','HD-DEMO03',250000,'chuyen_khoan',current_date-2)
+on conflict (id) do nothing;
